@@ -9,6 +9,9 @@ from sqlalchemy import Column, ForeignKey, String, Table, select
 
 class User(Base):
     id: Mapped[UUID] = mapped_column(default=uuid7, primary_key=True, index=True)
+    username: Mapped[str] = mapped_column(
+        String, unique=True, nullable=False, index=True
+    )
     email: Mapped[str] = mapped_column(String, unique=True, index=True, nullable=False)
     hashed_password: Mapped[str] = mapped_column(String, nullable=False)
     is_superuser: Mapped[bool] = mapped_column(default=False, nullable=False)
